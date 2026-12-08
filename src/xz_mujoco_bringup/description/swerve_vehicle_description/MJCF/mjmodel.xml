@@ -1,0 +1,150 @@
+<mujoco model="swerve_vehicle">
+  <compiler angle="radian"/>
+
+  <default>
+    <default class="robot_contact">
+      <geom contype="1" conaffinity="2"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="base_link_collision" content_type="model/stl" file="../meshes/base_link_collision.STL"/>
+    <mesh name="front_left_steering_link" content_type="model/stl" file="../meshes/front_left_steering_link.STL"/>
+    <mesh name="front_left_wheel_link" content_type="model/stl" file="../meshes/front_left_wheel_link.STL"/>
+    <mesh name="rear_right_steering_link" content_type="model/stl" file="../meshes/rear_right_steering_link.STL"/>
+    <mesh name="rear_right_wheel_link" content_type="model/stl" file="../meshes/rear_right_wheel_link.STL"/>
+    <mesh name="rear_left_steering_link" content_type="model/stl" file="../meshes/rear_left_steering_link.STL"/>
+    <mesh name="rear_left_wheel_link" content_type="model/stl" file="../meshes/rear_left_wheel_link.STL"/>
+    <mesh name="front_right_steering_link" content_type="model/stl" file="../meshes/front_right_steering_link.STL"/>
+    <mesh name="front_right_wheel_link" content_type="model/stl" file="../meshes/front_right_wheel_link.STL"/>
+    <mesh name="big_yaw_link_collision" content_type="model/stl" file="../meshes/big_yaw_link_collision.STL"/>
+    <mesh name="small_yaw_link" content_type="model/stl" file="../meshes/small_yaw_link.STL"/>
+    <mesh name="pitch_crank_link" content_type="model/stl" file="../meshes/pitch_crank_link.STL"/>
+    <mesh name="pitch_coupler_link" content_type="model/stl" file="../meshes/pitch_coupler_link.STL"/>
+    <mesh name="pitch_link_collision" content_type="model/stl" file="../meshes/pitch_link_collision.STL"/>
+  </asset>
+
+  <worldbody>
+      <light pos="0 0 2" dir="0 0 1" directional="true"/>
+    <geom name="ground" type="plane" pos="0 0 -0.1" size="2 2 0.1" rgba="0.78 0.80 0.82 1"
+          contype="2" conaffinity="1"/>
+    <body name="base_link" pos="0 0 0" childclass="robot_contact">
+      <freejoint name="floating_base_joint"/>
+      <inertial pos="-0.005175729 -0.002344756 0.047555418"
+                mass="12.47600444"
+                fullinertia="0.403607957 0.391293815 0.756650736 -0.002874177 0.000397442 0.010657642"/>
+    <geom type="mesh" mesh="base_link_collision"/>
+    <body name="front_left_steering_link" pos="0.18 -0.218464 0.0493535">
+      <inertial pos="0.000180739 0.00750419 -0.0630948" quat="0.999465 0.0325255 -0.00220288 0.0025494" mass="0.592709" diaginertia="0.000833528 0.000796012 0.000382742"/>
+      <joint name="front_left_steering_joint" pos="0 0 0" axis="0 0 -1"/>
+      <geom type="mesh" mesh="front_left_steering_link"/>
+      <body name="front_left_wheel_link" pos="0 0 -0.082">
+        <inertial pos="-0.000126542 -0.00310309 0" quat="0.721369 0 0 0.692551" mass="0.253623" diaginertia="0.000572543 0.000309657 0.000309657"/>
+        <joint name="front_left_wheel_joint" pos="0 0 0" axis="0.0407455 0.99917 0"/>
+        <geom type="mesh" mesh="front_left_wheel_link"/>
+      </body>
+    </body>
+    <body name="rear_right_steering_link" pos="-0.18 0.218464 0.0493535">
+      <inertial pos="-0.000180739 -0.00750419 -0.0630948" quat="0.999465 -0.0325255 0.00220288 0.0025494" mass="0.592709" diaginertia="0.000833528 0.000796012 0.000382742"/>
+      <joint name="rear_right_steering_joint" pos="0 0 0" axis="0 0 -1"/>
+      <geom type="mesh" mesh="rear_right_steering_link"/>
+      <body name="rear_right_wheel_link" pos="0 0 -0.082">
+        <inertial pos="0.000126542 0.00310309 0" quat="0.721369 0 0 0.692551" mass="0.253623" diaginertia="0.000572543 0.000309657 0.000309657"/>
+        <joint name="rear_right_wheel_joint" pos="0 0 0" axis="0.0407455 0.99917 0"/>
+        <geom type="mesh" mesh="rear_right_wheel_link"/>
+      </body>
+    </body>
+    <body name="rear_left_steering_link" pos="-0.18 -0.218464 0.0493535">
+      <inertial pos="0.000180739 0.00750419 -0.0630948" quat="0.999465 0.0325255 -0.00220288 0.0025494" mass="0.592709" diaginertia="0.000833528 0.000796012 0.000382742"/>
+      <joint name="rear_left_steering_joint" pos="0 0 0" axis="0 0 -1"/>
+      <geom type="mesh" mesh="rear_left_steering_link"/>
+      <body name="rear_left_wheel_link" pos="0 0 -0.082">
+        <inertial pos="-0.000126542 -0.00310309 0" quat="0.721369 0 0 0.692551" mass="0.253623" diaginertia="0.000572543 0.000309657 0.000309657"/>
+        <joint name="rear_left_wheel_joint" pos="0 0 0" axis="0.0407455 0.99917 0"/>
+        <geom type="mesh" mesh="rear_left_wheel_link"/>
+      </body>
+    </body>
+    <body name="front_right_steering_link" pos="0.18 0.218464 0.0493535">
+      <inertial pos="-0.000180739 -0.00750419 -0.0630948" quat="0.999465 -0.0325255 0.00220288 0.0025494" mass="0.592709" diaginertia="0.000833528 0.000796012 0.000382742"/>
+      <joint name="front_right_steering_joint" pos="0 0 0" axis="0 0 -1"/>
+      <geom type="mesh" mesh="front_right_steering_link"/>
+      <body name="front_right_wheel_link" pos="0 0 -0.082">
+        <inertial pos="0.000126542 0.00310309 0" quat="0.721369 0 0 0.692551" mass="0.253623" diaginertia="0.000572543 0.000309657 0.000309657"/>
+        <joint name="front_right_wheel_joint" pos="0 0 0" axis="0.0407455 0.99917 0"/>
+        <geom type="mesh" mesh="front_right_wheel_link"/>
+      </body>
+    </body>
+    <body name="big_yaw_link" pos="0 0 0.062">
+      <inertial pos="-0.0201152 0.00540802 0.0916413" quat="0.701127 0.700355 -0.105104 -0.0829306" mass="4.24044" diaginertia="0.0566133 0.0542679 0.0416559"/>
+      <joint name="big_yaw_joint" pos="0 0 0" axis="0 0 -1"/>
+      <geom type="mesh" mesh="big_yaw_link_collision"/>
+      <body name="small_yaw_link" pos="-0.00192383 0.000541225 0.176">
+        <inertial pos="-0.054967 -0.00491797 0.0515495" quat="0.435657 0.499228 0.584062 0.468878" mass="0.753264" diaginertia="0.00164678 0.0011777 0.000746655"/>
+        <joint name="small_yaw_joint" pos="0 0 0" axis="0 0 -1"/>
+        <geom type="mesh" mesh="small_yaw_link"/>
+        <body name="pitch_crank_link" pos="-0.07720867665921965 -0.035 0.05079828681670293">
+          <inertial pos="-0.0124823 0.00276828 0.00759149" quat="0.342059 0.613832 0.618866 0.351013" mass="0.0408568" diaginertia="2.42949e-05 1.93804e-05 5.78848e-06"/>
+          <joint name="pitch_joint" pos="0 0 0" axis="0 1 0"
+                 limited="true" range="-0.523598775598299 0.523598775598299" margin="0.005"
+                 solreflimit="0.004 1" solimplimit="0.99 0.999 0.001 0.5 2"/>
+          <geom type="mesh" mesh="pitch_crank_link"/>
+          <body name="pitch_coupler_link" pos="-0.03673893319509838 -0.0076 0.02234392059791879">
+            <inertial pos="0.0386043 0.0025 0.0317759" quat="0.639437 0.301862 0.301862 0.639437" mass="0.0148703" diaginertia="2.26562e-05 2.23889e-05 3.47881e-07"/>
+            <joint name="pitch_coupler_joint" pos="0 0 0" axis="0 1 0"/>
+            <geom type="mesh" mesh="pitch_coupler_link"/>
+            <site name="point5_coupler_frame" pos="0.07720867665921974 -0.00495 0.06355171318329705" rgba="0 0 0 0"/>
+          </body>
+        </body>
+        <body name="pitch_link" pos="0 -0.035 0.11435">
+          <inertial pos="0.0830329 0.0320529 0.0436862" quat="0.563484 0.448131 0.42175 0.551173" mass="2.71076" diaginertia="0.0143597 0.0129438 0.00627908"/>
+          <joint name="pitch_output_joint" pos="0 0 0" axis="0 1 0"
+                 limited="true" range="-0.523598775598299 0.523598775598299" margin="0.005"
+                 solreflimit="0.004 1" solimplimit="0.99 0.999 0.001 0.5 2"/>
+          <geom type="mesh" mesh="pitch_link_collision"/>
+          <site name="point5_pitch_frame" pos="-0.03673893319509836 -0.01255 0.02234392059791884" rgba="0 0 0 0"/>
+        </body>
+      </body>
+    </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <!-- The coupler and output link mate at the Point 5 pin. -->
+    <exclude body1="pitch_coupler_link" body2="pitch_link"/>
+  </contact>
+
+  <equality>
+    <!-- The parallel pitch hinges keep the two pin axes parallel. -->
+    <connect name="point5_revolute_closure" site1="point5_coupler_frame" site2="point5_pitch_frame"
+             solref="0.004 1" solimp="0.99 0.999 0.001 0.5 2"/>
+  </equality>
+  <actuator>
+    <!-- 四个舵轮转向关节 -->
+    <motor name="front_left_steering_motor" joint="front_left_steering_joint"
+           gear="1" ctrllimited="true" ctrlrange="-1.5 1.5"/>
+    <motor name="front_right_steering_motor" joint="front_right_steering_joint"
+           gear="1" ctrllimited="true" ctrlrange="-1.5 1.5"/>
+    <motor name="rear_left_steering_motor" joint="rear_left_steering_joint"
+           gear="1" ctrllimited="true" ctrlrange="-1.5 1.5"/>
+    <motor name="rear_right_steering_motor" joint="rear_right_steering_joint"
+           gear="1" ctrllimited="true" ctrlrange="-1.5 1.5"/>
+
+    <!-- 四个车轮自转关节 -->
+    <motor name="front_left_wheel_motor" joint="front_left_wheel_joint"
+           gear="1" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="front_right_wheel_motor" joint="front_right_wheel_joint"
+           gear="1" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="rear_left_wheel_motor" joint="rear_left_wheel_joint"
+           gear="1" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="rear_right_wheel_motor" joint="rear_right_wheel_joint"
+           gear="1" ctrllimited="true" ctrlrange="-1 1"/>
+
+    <!-- 大 yaw、小 yaw 和 Pitch 闭链输入 -->
+    <motor name="big_yaw_motor" joint="big_yaw_joint"
+           gear="1" ctrllimited="true" ctrlrange="-5 5"/>
+    <motor name="small_yaw_motor" joint="small_yaw_joint"
+           gear="1" ctrllimited="true" ctrlrange="-3 3"/>
+    <motor name="pitch_motor" joint="pitch_joint"
+           gear="1" ctrllimited="true" ctrlrange="-8 8"/>
+  </actuator>
+</mujoco>

@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="swerve_vehicle">
+  <!-- SolidWorks assembly pose at zero angles. Lengths in m, masses in kg, inertias in kg m^2. -->
+  <!-- Left-handed X forward, Y right, Z up. The bases are CAD +Y, -Z, +X. -->
+  <!-- Joint axes in XML use right-hand numerical rotation. Positive angles follow the left-hand directions in config/joint_axes_left_hand.json. -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0051757286787330048 -0.0023447562416778617 0.047555417859555658" rpy="0 0 0"/>
+      <mass value="12.47600443877149"/>
+      <inertia ixx="0.40360795653789244" ixy="-0.0028741766751692378" ixz="0.00039744248903157502" iyy="0.3912938148041738" iyz="0.010657642426180051" izz="0.75665073584780529"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/base_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/base_link_collision.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="front_left_steering_link">
+    <inertial>
+      <origin xyz="0.0001807387685120454 0.0075041927411989007 -0.063094834774954547" rpy="0 0 0"/>
+      <mass value="0.59270910471503724"/>
+      <inertia ixx="0.00083351921890302614" ixy="7.1923891994530452E-08" ixz="1.9189460052111978E-06" iyy="0.0007942657873161623" iyz="2.6817625586803884E-05" izz="0.0003844981091182002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/front_left_steering_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/front_left_steering_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="front_left_wheel_link">
+    <inertial>
+      <origin xyz="-0.00012654200834605334 -0.0031030911922050874 1.2496947920936918E-13" rpy="0 0 0"/>
+      <mass value="0.25362329440048875"/>
+      <inertia ixx="0.0003100935496996268" ixy="1.0702510059542613E-05" ixz="-1.0647380401503164E-14" iyy="0.00057210643353589898" iyz="0" izz="0.00030965710837315514"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/front_left_wheel_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/front_left_wheel_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="rear_right_steering_link">
+    <inertial>
+      <origin xyz="-0.00018073876851226744 -0.0075041927411989007 -0.063094834774954534" rpy="0 0 0"/>
+      <mass value="0.59270910471503724"/>
+      <inertia ixx="0.00083351921890302614" ixy="7.192389199469647E-08" ixz="-1.9189460052117767E-06" iyy="0.00079426578731616208" iyz="-2.6817625586804071E-05" izz="0.00038449810911820031"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/rear_right_steering_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/rear_right_steering_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="rear_right_wheel_link">
+    <inertial>
+      <origin xyz="0.00012654200834602558 0.0031030911922050874 1.2496254031546528E-13" rpy="0 0 0"/>
+      <mass value="0.25362329440048875"/>
+      <inertia ixx="0.00031009354969962664" ixy="1.0702510059542627E-05" ixz="1.0647401793837546E-14" iyy="0.00057210643353589876" iyz="0" izz="0.00030965710837315503"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/rear_right_wheel_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/rear_right_wheel_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="rear_left_steering_link">
+    <inertial>
+      <origin xyz="0.00018073876851137927 0.0075041927411989007 -0.063094834774954547" rpy="0 0 0"/>
+      <mass value="0.59270910471503724"/>
+      <inertia ixx="0.00083351921890302614" ixy="7.1923891995083776E-08" ixz="1.9189460052052444E-06" iyy="0.00079426578731616208" iyz="2.6817625586803793E-05" izz="0.00038449810911820009"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/rear_left_steering_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/rear_left_steering_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="rear_left_wheel_link">
+    <inertial>
+      <origin xyz="-0.0001265420083460117 -0.0031030911922050874 1.2496254031546528E-13" rpy="0 0 0"/>
+      <mass value="0.2536232944004887"/>
+      <inertia ixx="0.00031009354969962669" ixy="1.0702510059542613E-05" ixz="-1.0647373609915286E-14" iyy="0.00057210643353589887" iyz="0" izz="0.00030965710837315503"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/rear_left_wheel_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/rear_left_wheel_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="front_right_steering_link">
+    <inertial>
+      <origin xyz="-0.00018073876851176784 -0.0075041927411989007 -0.063094834774954547" rpy="0 0 0"/>
+      <mass value="0.59270910471503724"/>
+      <inertia ixx="0.00083351921890302658" ixy="7.1923891994905369E-08" ixz="-1.9189460052084835E-06" iyy="0.00079426578731616241" iyz="-2.6817625586803918E-05" izz="0.0003844981091182002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/front_right_steering_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/front_right_steering_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="front_right_wheel_link">
+    <inertial>
+      <origin xyz="0.00012654200834605334 0.0031030911922050597 1.2497641810327309E-13" rpy="0 0 0"/>
+      <mass value="0.25362329440048875"/>
+      <inertia ixx="0.00031009354969962675" ixy="1.0702510059542649E-05" ixz="1.0647466153320886E-14" iyy="0.00057210643353589876" iyz="0" izz="0.00030965710837315509"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/front_right_wheel_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/front_right_wheel_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="big_yaw_link">
+    <inertial>
+      <origin xyz="-0.020115205790808666 0.0054080161711446417 0.091641306410081197" rpy="0 0 0"/>
+      <mass value="4.2404361227985801"/>
+      <inertia ixx="0.05557217993527986" ixy="-0.0038021609200440719" ixz="6.0335351963044088E-05" iyy="0.042694880099552926" iyz="-5.6865035414117404E-05" izz="0.054270042486492705"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/big_yaw_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/big_yaw_link_collision.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="small_yaw_link">
+    <inertial>
+      <origin xyz="-0.054966995000727242 -0.0049179724473552427 0.051549536017177072" rpy="0 0 0"/>
+      <mass value="0.7532637063567299"/>
+      <inertia ixx="0.00077318453336849976" ixy="-0.00010420190780127197" ixz="7.8439603059564931E-05" iyy="0.0016335448796961343" iyz="-1.0173760577173737E-05" izz="0.0011644059815515597"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/small_yaw_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/small_yaw_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="pitch_crank_link">
+    <inertial>
+      <origin xyz="-0.01248228910924426 0.0027682756839094852 0.0075914908921315694" rpy="0 0 0"/>
+      <mass value="0.040856822145903075"/>
+      <inertia ixx="9.4613137954225599E-06" ixy="-2.2965024286789537E-07" ixz="6.0326289945278027E-06" iyy="2.4290953935799821E-05" iyz="1.3966891103462162E-07" izz="1.5711518046076081E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/pitch_crank_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/pitch_crank_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="pitch_coupler_link">
+    <inertial>
+      <origin xyz="0.038604338329609883 0.0025000000000001271 0.031775856591648555" rpy="0 0 0"/>
+      <mass value="0.014870320427044718"/>
+      <inertia ixx="9.2498634921787598E-06" ixy="0" ixz="-1.081497626424806E-05" iyy="2.2656177339292507E-05" iyz="0" izz="1.3486944900050057E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/pitch_coupler_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/pitch_coupler_link.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="pitch_link">
+    <inertial>
+      <origin xyz="0.083032859108531309 0.032052862915079181 0.043686200849934964" rpy="0 0 0"/>
+      <mass value="2.7107557098452268"/>
+      <inertia ixx="0.0066839958336149868" ixy="0.00031102069073560583" ixz="-0.0015663145187427507" iyy="0.014346552281364316" iyz="9.131435252954451E-05" izz="0.012552008375073321"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/pitch_link.STL"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../meshes/pitch_link_collision.STL"/></geometry>
+    </collision>
+  </link>
+  <link name="point5_coupler_frame"/>
+  <link name="point5_pitch_frame"/>
+  <!-- MuJoCo solves the pitch linkage closure at point 5 (see config/pitch_closure.json). -->
+  <!-- CAD 轮组轮组-2 K08008 steering bearing centerline. -->
+  <joint name="front_left_steering_joint" type="continuous">
+    <origin xyz="0.17999999999997124 -0.2184643917750812 0.049353500787330029" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="front_left_steering_link"/>
+    <axis xyz="0 0 -1.0000000000000002"/>
+  </joint>
+  <!-- CAD 轮组轮组-2 tire and hub axle in the nominal steering pose. -->
+  <joint name="front_left_wheel_joint" type="continuous">
+    <origin xyz="0 0 -0.082000000000000239" rpy="0 0 0"/>
+    <parent link="front_left_steering_link"/>
+    <child link="front_left_wheel_link"/>
+    <axis xyz="0.040745474329085624 0.99916955834417709 0"/>
+  </joint>
+  <!-- CAD 轮组轮组-3 K08008 steering bearing centerline. -->
+  <joint name="rear_right_steering_joint" type="continuous">
+    <origin xyz="-0.17999999999997124 0.2184643917750812 0.04935350078732996" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rear_right_steering_link"/>
+    <axis xyz="0 0 -1.0000000000000002"/>
+  </joint>
+  <!-- CAD 轮组轮组-3 tire and hub axle in the nominal steering pose. -->
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <origin xyz="0 0 -0.082000000000000212" rpy="0 0 0"/>
+    <parent link="rear_right_steering_link"/>
+    <child link="rear_right_wheel_link"/>
+    <axis xyz="0.040745474329085617 0.99916955834417698 0"/>
+  </joint>
+  <!-- CAD 轮组轮组-4 K08008 steering bearing centerline. -->
+  <joint name="rear_left_steering_joint" type="continuous">
+    <origin xyz="-0.18000000000002847 -0.2184643917750812 0.049353500787329703" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rear_left_steering_link"/>
+    <axis xyz="0 0 -1.0000000000000002"/>
+  </joint>
+  <!-- CAD 轮组轮组-4 tire and hub axle in the nominal steering pose. -->
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <origin xyz="0 0 -0.082000000000000239" rpy="0 0 0"/>
+    <parent link="rear_left_steering_link"/>
+    <child link="rear_left_wheel_link"/>
+    <axis xyz="0.040745474329085624 0.99916955834417698 0"/>
+  </joint>
+  <!-- CAD 轮组轮组-5 K08008 steering bearing centerline. -->
+  <joint name="front_right_steering_joint" type="continuous">
+    <origin xyz="0.18000000000002858 0.21846439177508126 0.049353500787329828" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="front_right_steering_link"/>
+    <axis xyz="0 0 -1.0000000000000002"/>
+  </joint>
+  <!-- CAD 轮组轮组-5 tire and hub axle in the nominal steering pose. -->
+  <joint name="front_right_wheel_joint" type="continuous">
+    <origin xyz="0 0 -0.082000000000000239" rpy="0 0 0"/>
+    <parent link="front_right_steering_link"/>
+    <child link="front_right_wheel_link"/>
+    <axis xyz="0.040745474329085631 0.99916955834417709 0"/>
+  </joint>
+  <!-- CAD point 3 and the big yaw baseplate axis. -->
+  <joint name="big_yaw_joint" type="continuous">
+    <origin xyz="0 1.4474532683550478E-14 0.062000000000004739" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="big_yaw_link"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+  <!-- CAD point 2 and the small yaw motor adapter axis. -->
+  <joint name="small_yaw_joint" type="continuous">
+    <origin xyz="-0.0019238271035205146 0.0005412253402750089 0.17599999999998533" rpy="0 0 0"/>
+    <parent link="big_yaw_link"/>
+    <child link="small_yaw_link"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+  <!-- CAD point 1 at the pitch motor output axis. -->
+  <joint name="pitch_joint" type="continuous">
+    <origin xyz="-0.077208676659219655 -0.034999999999989706 0.050798286816702926" rpy="0 0 0"/>
+    <parent link="small_yaw_link"/>
+    <child link="pitch_crank_link"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <!-- CAD point 4 at the crank and coupler pin. -->
+  <joint name="pitch_coupler_joint" type="continuous">
+    <origin xyz="-0.036738933195098383 -0.0076000000000211454 0.022343920597918787" rpy="0 0 0"/>
+    <parent link="pitch_crank_link"/>
+    <child link="pitch_coupler_link"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <!-- Pitch output pivot through the coaxial MF126 bearings. -->
+  <joint name="pitch_output_joint" type="continuous">
+    <origin xyz="0 -0.034999999999989706 0.11434999999999992" rpy="0 0 0"/>
+    <parent link="small_yaw_link"/>
+    <child link="pitch_link"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <!-- CAD point 5 at the coupler end bore. -->
+  <joint name="point5_coupler_fixed" type="fixed">
+    <origin xyz="0.077208676659219738 -0.0049499999999997879 0.063551713183297054" rpy="0 0 0"/>
+    <parent link="pitch_coupler_link"/>
+    <child link="point5_coupler_frame"/>
+  </joint>
+  <!-- CAD point 5 at the output-side pin. -->
+  <joint name="point5_pitch_fixed" type="fixed">
+    <origin xyz="-0.036738933195098356 -0.012550000000020933 0.022343920597918843" rpy="0 0 0"/>
+    <parent link="pitch_link"/>
+    <child link="point5_pitch_frame"/>
+  </joint>
+
+  <ros2_control name="SwerveVehicleMujoco" type="system">
+    <hardware>
+      <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
+    </hardware>
+    <joint name="front_left_steering_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="front_right_steering_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="rear_left_steering_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="rear_right_steering_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="front_left_wheel_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="front_right_wheel_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="rear_left_wheel_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="rear_right_wheel_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="big_yaw_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="small_yaw_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="pitch_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="pitch_coupler_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="pitch_output_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>

@@ -1,0 +1,22 @@
+# -----------------------------------Custom--------------------
+# 控制器使用的电机 PID 与关节侧力矩限幅（N·m）。
+motors:
+  dji_gm6020:
+    torque_limit: 1.5
+    position_pid:
+      kp: 4.0
+      ki: 0.0
+      kd: 0.0
+      output_limit: 1.6  # rad/s
+    velocity_pid:
+      kp: 0.08
+      ki: 0.4
+      kd: 0.0
+      output_limit: 0.3  # N·m
+  dji_m3508:
+    torque_limit: 1.0
+    velocity_pid:
+      kp: 0.08
+      ki: 0.4
+      kd: 0.0
+      output_limit: 1.0  # N·m

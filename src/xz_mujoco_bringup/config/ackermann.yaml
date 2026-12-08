@@ -1,0 +1,23 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    ackermann_steering_controller:
+      type: ackermann_steering_controller/AckermannSteeringController
+
+ackermann_steering_controller:
+  ros__parameters:
+    front_steering: true
+    # Joint arrays are ordered right, then left.
+    front_wheels_names: [front_right_steering_joint, front_left_steering_joint]
+    rear_wheels_names: [rear_right_wheel_joint, rear_left_wheel_joint]
+    # Example dimensions in meters. Match these to the model.
+    wheelbase: 0.50
+    front_wheel_track: 0.38
+    rear_wheel_track: 0.38
+    front_wheels_radius: 0.08
+    rear_wheels_radius: 0.08
+    position_feedback: false
+    use_stamped_vel: false
+    reference_timeout: 0.5

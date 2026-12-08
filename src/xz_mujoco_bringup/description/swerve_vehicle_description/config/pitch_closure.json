@@ -1,0 +1,44 @@
+{
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "mass": "kg",
+    "inertia": "kg*m^2"
+  },
+  "drive_joints": {
+    "CAD_point_1": "pitch_joint",
+    "CAD_point_2": "small_yaw_joint",
+    "CAD_point_3": "big_yaw_joint"
+  },
+  "point4_tree_joint": "pitch_coupler_joint",
+  "four_bar_length_m": {
+    "crank": 0.04300000000000002,
+    "coupler": 0.09999999999999998,
+    "output": 0.04300000000000002,
+    "ground": 0.09999999999999998
+  },
+  "remove_mimic_joints_for_physical_closure": [
+    "pitch_coupler_joint",
+    "pitch_output_joint"
+  ],
+  "constraints": [
+    {
+      "name": "point5_revolute_closure",
+      "type": "revolute",
+      "frame_a": "point5_coupler_frame",
+      "frame_b": "point5_pitch_frame",
+      "axis_a": [
+        0.0,
+        -1.0,
+        2.465190328815662E-32
+      ],
+      "axis_b": [
+        0.0,
+        -1.0,
+        2.465190328815662E-32
+      ],
+      "expected_position_gap_m": 0.0
+    }
+  ],
+  "coordinate_convention": "Left-handed X forward, Y right, Z up. Closure axes are labeled directions in the local reference frames."
+}

@@ -1,0 +1,102 @@
+# -----------------------------------Custom--------------------
+# 当前车型的控制器实例、参数及关节映射。
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    swerve_effort:
+      type: swerve_effort_controller/SwerveChassisController
+    dual_yaw:
+      type: swerve_effort_controller/DualYawController
+
+dual_yaw:
+  ros__parameters:
+    # -----------------------------------Custom--------------------
+    # 大小 yaw 的关节名、轴向和零位统一在 robot.yaml 的 yaw_calibration 中填写。
+    base_state_topic: /simulator/floating_base_state
+    base_state_timeout: 0.5  # s
+    # -----------------------------------Custom--------------------
+    # 规划角度用度，关节速度限幅用 rad/s，PI 输出限幅用 N·m。
+    small_limit_deg: 55.0
+    small_center_tolerance_deg: 5.0
+    head_speed_deg_s: 60.0
+    big_plan_speed_deg_s: 45.0
+    big_plan_accel_deg_s2: 90.0
+    big_world_adjustment_deg_s: 52.0
+    big_joint_max_rate: 10.0  # rad/s，允许大 yaw 反向补偿底盘 8 rad/s 自旋
+    small_joint_max_rate: 2.0943951023931953
+    big_yaw_position_kp: 2.5
+    small_yaw_position_kp: 6.0
+    big_yaw_velocity_pid: {kp: 0.75, ki: 2.0, kd: 0.0, output_limit: 2.0}
+    small_yaw_velocity_pid: {kp: 0.32, ki: 1.1, kd: 0.0, output_limit: 1.5}
+
+swerve_effort:
+  ros__parameters:
+    # -----------------------------------Custom--------------------
+    # 直接调用通用 sim.launch.py 时的默认电机文件。车型清单可选自己的电机文件。
+    actuator_config: package://xz_mujoco_bringup/description/swerve_vehicle_description/config/actuators.yaml
+    command_timeout: 0.5  # s
+    spin_feedback_topic: /simulator/floating_base_state
+    spin_feedback: {kp: 0.4, ki: 0.8, output_limit: 1.0}  # 补偿限幅，rad/s
+    # 8 rad/s 自旋、1 rad/s 反馈补偿上限和满量程平移，合计最多约 56.2 rad/s。
+    max_wheel_speed: 57.0  # rad/s
+    steering_feedforward_limit: 4.0  # rad/s，补偿自旋时平移方向在车体系中的变化
+    # -----------------------------------Custom--------------------
+    # chassis 沿车体平移，gimbal 沿小 yaw 平台平移。无云台时同时关闭 yaw_follow.enabled。
+    translation_frame: gimbal
+    command_y_sign: -1.0  # ROS 横向速度到模型车体系的方向
+    command_wz_sign: -1.0  # ROS 自旋到模型车体系的方向
+    yaw_follow:
+      enabled: true
+      kp: 1.2
+      max_rate: 1.0  # rad/s
+      deadband: 0.0  # rad，底盘航向误差目标为零
+    # -----------------------------------Custom--------------------
+    modules: [front_left, front_right, rear_left, rear_right]
+    # 安装坐标使用 MJCF 的基座坐标系，长度为米，角度为弧度。
+    module:
+      front_left:
+        steering_joint: front_left_steering_joint
+        wheel_joint: front_left_wheel_joint
+        x: 0.18
+        y: -0.218464
+        wheel_radius: 0.058
+        steering_sign: -1.0
+        wheel_sign: 1.0
+        heading_offset: -0.04075677
+        steering_motor: dji_gm6020
+        wheel_motor: dji_m3508
+      front_right:
+        steering_joint: front_right_steering_joint
+        wheel_joint: front_right_wheel_joint
+        x: 0.18
+        y: 0.218464
+        wheel_radius: 0.058
+        steering_sign: -1.0
+        wheel_sign: 1.0
+        heading_offset: -0.04075677
+        steering_motor: dji_gm6020
+        wheel_motor: dji_m3508
+      rear_left:
+        steering_joint: rear_left_steering_joint
+        wheel_joint: rear_left_wheel_joint
+        x: -0.18
+        y: -0.218464
+        wheel_radius: 0.058
+        steering_sign: -1.0
+        wheel_sign: 1.0
+        heading_offset: -0.04075677
+        steering_motor: dji_gm6020
+        wheel_motor: dji_m3508
+      rear_right:
+        steering_joint: rear_right_steering_joint
+        wheel_joint: rear_right_wheel_joint
+        x: -0.18
+        y: 0.218464
+        wheel_radius: 0.058
+        steering_sign: -1.0
+        wheel_sign: 1.0
+        heading_offset: -0.04075677
+        steering_motor: dji_gm6020
+        wheel_motor: dji_m3508

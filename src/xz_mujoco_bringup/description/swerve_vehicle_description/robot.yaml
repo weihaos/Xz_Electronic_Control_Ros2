@@ -1,0 +1,20 @@
+# -----------------------------------Custom--------------------
+# 所有相对路径均以此清单所在目录为准。
+urdf: urdf/swerve_vehicle.urdf
+mjcf: MJCF/mjmodel.xml
+controller_config: config/controllers.yaml
+
+# 按 controller_config 中声明的实例名填写，关节状态广播器由底层启动器加入。
+controllers: [swerve_effort, dual_yaw]
+
+# -----------------------------------Custom--------------------
+# 两个控制器共享的大小 yaw 标定。zero 为机械零位处的原始关节读数，单位 rad。
+# sign 为 +1 时沿用模型的 -Z 关节方向，反向轴填 -1。
+yaw_calibration:
+  big: {joint: big_yaw_joint, sign: 1.0, zero: 0.0}
+  small: {joint: small_yaw_joint, sign: 1.0, zero: 0.0}
+
+# 可选。选择此清单中的四舵轮力矩控制器时，用此路径指定电机参数。
+actuator_config: config/actuators.yaml
+# 可选。省略此项时，当前车型不启动手柄输入。
+gamepad_config: config/gamepad.yaml

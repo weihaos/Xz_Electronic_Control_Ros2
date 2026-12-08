@@ -1,0 +1,22 @@
+# -----------------------------------Custom--------------------
+# 手柄轴、按键、方向、速度上限及控制器话题。
+swerve_gamepad:
+  ros__parameters:
+    joy_topic: /joy
+    cmd_vel_topic: /swerve_effort/cmd_vel
+    heading_offset_topic: /dual_yaw/heading_offset
+
+    # joy/game_controller_node 使用 SDL GameController 的标准索引，前推和左推为正。
+    vx_axis: 3  # 右摇杆前后
+    vy_axis: 2  # 右摇杆左右
+    small_yaw_axis: 0  # 左摇杆左右
+    vx_sign: 1.0
+    vy_sign: 1.0
+    small_yaw_sign: 1.0
+    spin_button: 9  # 按住 L1 自旋
+
+    max_linear_speed: 0.5  # 单轴平移速度，m/s
+    max_small_yaw_rate: 1.0  # 平台航向变化速率，rad/s
+    spin_rate: 8.0  # 底盘自旋角速度，rad/s
+    deadzone: 0.1
+    joy_timeout: 0.3  # 等待 Joy 消息的时间，单位秒

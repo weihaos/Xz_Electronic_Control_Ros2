@@ -1,0 +1,8 @@
+<library path="swerve_effort_controller">
+  <class name="swerve_effort_controller/SwerveChassisController"
+         type="swerve_effort_controller::SwerveChassisController"
+         base_class_type="controller_interface::ControllerInterface"/>
+  <class name="swerve_effort_controller/DualYawController"
+         type="swerve_effort_controller::DualYawController"
+         base_class_type="controller_interface::ControllerInterface"/>
+</library>

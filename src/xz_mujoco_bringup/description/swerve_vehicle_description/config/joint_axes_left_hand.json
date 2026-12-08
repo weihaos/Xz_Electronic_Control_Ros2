@@ -1,0 +1,425 @@
+{
+  "frame": "Left-handed X forward, Y right, Z up.",
+  "cad_to_output_basis": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "cad_base_origin_m": [
+    0.0,
+    0.295,
+    0.08
+  ],
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "mass": "kg",
+    "inertia": "kg*m^2"
+  },
+  "axis_policy": "URDF applies right-hand numerical rotations. Its axis is negative of the labeled left-hand axis to preserve positive joint angles.",
+  "wheel_modules": [
+    {
+      "corner": "front_left",
+      "cad_instance": "轮组轮组-2",
+      "steering_joint": "front_left_steering_joint",
+      "wheel_joint": "front_left_wheel_joint",
+      "steering_origin_base_lh_m": [
+        0.17999999999997124,
+        -0.2184643917750812,
+        0.04935350078733003
+      ],
+      "wheel_origin_base_lh_m": [
+        0.1799999999999714,
+        -0.2184643917750812,
+        -0.03264649921267022
+      ]
+    },
+    {
+      "corner": "rear_right",
+      "cad_instance": "轮组轮组-3",
+      "steering_joint": "rear_right_steering_joint",
+      "wheel_joint": "rear_right_wheel_joint",
+      "steering_origin_base_lh_m": [
+        -0.17999999999997124,
+        0.2184643917750812,
+        0.04935350078732996
+      ],
+      "wheel_origin_base_lh_m": [
+        -0.17999999999997157,
+        0.2184643917750812,
+        -0.03264649921267026
+      ]
+    },
+    {
+      "corner": "rear_left",
+      "cad_instance": "轮组轮组-4",
+      "steering_joint": "rear_left_steering_joint",
+      "wheel_joint": "rear_left_wheel_joint",
+      "steering_origin_base_lh_m": [
+        -0.18000000000002847,
+        -0.2184643917750812,
+        0.0493535007873297
+      ],
+      "wheel_origin_base_lh_m": [
+        -0.1800000000000293,
+        -0.2184643917750812,
+        -0.032646499212670536
+      ]
+    },
+    {
+      "corner": "front_right",
+      "cad_instance": "轮组轮组-5",
+      "steering_joint": "front_right_steering_joint",
+      "wheel_joint": "front_right_wheel_joint",
+      "steering_origin_base_lh_m": [
+        0.18000000000002858,
+        0.21846439177508126,
+        0.04935350078732983
+      ],
+      "wheel_origin_base_lh_m": [
+        0.18000000000002886,
+        0.2184643917750812,
+        -0.03264649921267042
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "joint": "front_left_steering_joint",
+      "parent": "base_link",
+      "child": "front_left_steering_link",
+      "origin_in_parent_m": [
+        0.17999999999997124,
+        -0.2184643917750812,
+        0.04935350078733003
+      ],
+      "origin_in_base_zero_m": [
+        0.17999999999997124,
+        -0.2184643917750812,
+        0.04935350078733003
+      ],
+      "axis_left_hand": [
+        -8.687704290509224E-15,
+        -1.1268101161909077E-16,
+        1.0000000000000002
+      ],
+      "axis_in_urdf": [
+        8.687704290509224E-15,
+        1.1268101161909077E-16,
+        -1.0000000000000002
+      ]
+    },
+    {
+      "joint": "front_left_wheel_joint",
+      "parent": "front_left_steering_link",
+      "child": "front_left_wheel_link",
+      "origin_in_parent_m": [
+        1.6653345369377348E-16,
+        0.0,
+        -0.08200000000000024
+      ],
+      "origin_in_base_zero_m": [
+        0.1799999999999714,
+        -0.2184643917750812,
+        -0.03264649921267022
+      ],
+      "axis_left_hand": [
+        -0.040745474329085624,
+        -0.9991695583441771,
+        -4.614364446098307E-16
+      ],
+      "axis_in_urdf": [
+        0.040745474329085624,
+        0.9991695583441771,
+        4.614364446098307E-16
+      ]
+    },
+    {
+      "joint": "rear_right_steering_joint",
+      "parent": "base_link",
+      "child": "rear_right_steering_link",
+      "origin_in_parent_m": [
+        -0.17999999999997124,
+        0.2184643917750812,
+        0.04935350078732996
+      ],
+      "origin_in_base_zero_m": [
+        -0.17999999999997124,
+        0.2184643917750812,
+        0.04935350078732996
+      ],
+      "axis_left_hand": [
+        1.1213461671531455E-14,
+        1.3176296985483564E-16,
+        1.0000000000000002
+      ],
+      "axis_in_urdf": [
+        -1.1213461671531455E-14,
+        -1.3176296985483564E-16,
+        -1.0000000000000002
+      ]
+    },
+    {
+      "joint": "rear_right_wheel_joint",
+      "parent": "rear_right_steering_link",
+      "child": "rear_right_wheel_link",
+      "origin_in_parent_m": [
+        -3.3306690738754696E-16,
+        -2.7755575615628914E-17,
+        -0.08200000000000021
+      ],
+      "origin_in_base_zero_m": [
+        -0.17999999999997157,
+        0.2184643917750812,
+        -0.03264649921267026
+      ],
+      "axis_left_hand": [
+        -0.04074547432908562,
+        -0.999169558344177,
+        5.828670879282072E-16
+      ],
+      "axis_in_urdf": [
+        0.04074547432908562,
+        0.999169558344177,
+        -5.828670879282072E-16
+      ]
+    },
+    {
+      "joint": "rear_left_steering_joint",
+      "parent": "base_link",
+      "child": "rear_left_steering_link",
+      "origin_in_parent_m": [
+        -0.18000000000002847,
+        -0.2184643917750812,
+        0.0493535007873297
+      ],
+      "origin_in_base_zero_m": [
+        -0.18000000000002847,
+        -0.2184643917750812,
+        0.0493535007873297
+      ],
+      "axis_left_hand": [
+        2.719837287514259E-15,
+        -1.1268101161909077E-16,
+        1.0000000000000002
+      ],
+      "axis_in_urdf": [
+        -2.719837287514259E-15,
+        1.1268101161909077E-16,
+        -1.0000000000000002
+      ]
+    },
+    {
+      "joint": "rear_left_wheel_joint",
+      "parent": "rear_left_steering_link",
+      "child": "rear_left_wheel_link",
+      "origin_in_parent_m": [
+        -8.049116928532385E-16,
+        0.0,
+        -0.08200000000000024
+      ],
+      "origin_in_base_zero_m": [
+        -0.1800000000000293,
+        -0.2184643917750812,
+        -0.032646499212670536
+      ],
+      "axis_left_hand": [
+        -0.040745474329085624,
+        -0.999169558344177,
+        -6.050076889737908E-20
+      ],
+      "axis_in_urdf": [
+        0.040745474329085624,
+        0.999169558344177,
+        6.050076889737908E-20
+      ]
+    },
+    {
+      "joint": "front_right_steering_joint",
+      "parent": "base_link",
+      "child": "front_right_steering_link",
+      "origin_in_parent_m": [
+        0.18000000000002858,
+        0.21846439177508126,
+        0.04935350078732983
+      ],
+      "origin_in_base_zero_m": [
+        0.18000000000002858,
+        0.21846439177508126,
+        0.04935350078732983
+      ],
+      "axis_left_hand": [
+        3.580678377233504E-15,
+        1.1441573509506757E-16,
+        1.0000000000000002
+      ],
+      "axis_in_urdf": [
+        -3.580678377233504E-15,
+        -1.1441573509506757E-16,
+        -1.0000000000000002
+      ]
+    },
+    {
+      "joint": "front_right_wheel_joint",
+      "parent": "front_right_steering_link",
+      "child": "front_right_wheel_link",
+      "origin_in_parent_m": [
+        2.7755575615628914E-16,
+        -2.7755575615628914E-17,
+        -0.08200000000000024
+      ],
+      "origin_in_base_zero_m": [
+        0.18000000000002886,
+        0.2184643917750812,
+        -0.03264649921267042
+      ],
+      "axis_left_hand": [
+        -0.04074547432908563,
+        -0.9991695583441771,
+        2.4898131178610565E-16
+      ],
+      "axis_in_urdf": [
+        0.04074547432908563,
+        0.9991695583441771,
+        -2.4898131178610565E-16
+      ]
+    },
+    {
+      "joint": "big_yaw_joint",
+      "parent": "base_link",
+      "child": "big_yaw_link",
+      "origin_in_parent_m": [
+        2.9976021664879227E-15,
+        1.4474532683550478E-14,
+        0.06200000000000474
+      ],
+      "origin_in_base_zero_m": [
+        2.9976021664879227E-15,
+        1.4474532683550478E-14,
+        0.06200000000000474
+      ],
+      "axis_left_hand": [
+        -1.4426594875123655E-17,
+        -9.939127675911169E-17,
+        1.0
+      ],
+      "axis_in_urdf": [
+        1.4426594875123655E-17,
+        9.939127675911169E-17,
+        -1.0
+      ]
+    },
+    {
+      "joint": "small_yaw_joint",
+      "parent": "big_yaw_link",
+      "child": "small_yaw_link",
+      "origin_in_parent_m": [
+        -0.0019238271035205146,
+        0.0005412253402750089,
+        0.17599999999998533
+      ],
+      "origin_in_base_zero_m": [
+        -0.001923827103517517,
+        0.0005412253402894834,
+        0.23799999999999008
+      ],
+      "axis_left_hand": [
+        -4.8888916295186094E-32,
+        -2.465190328815662E-32,
+        1.0
+      ],
+      "axis_in_urdf": [
+        4.8888916295186094E-32,
+        2.465190328815662E-32,
+        -1.0
+      ]
+    },
+    {
+      "joint": "pitch_joint",
+      "parent": "small_yaw_link",
+      "child": "pitch_crank_link",
+      "origin_in_parent_m": [
+        -0.07720867665921965,
+        -0.034999999999989706,
+        0.050798286816702926
+      ],
+      "origin_in_base_zero_m": [
+        -0.07913250376273717,
+        -0.03445877465970022,
+        0.288798286816693
+      ],
+      "axis_left_hand": [
+        0.0,
+        -1.0,
+        2.465190328815662E-32
+      ],
+      "axis_in_urdf": [
+        0.0,
+        1.0,
+        -2.465190328815662E-32
+      ]
+    },
+    {
+      "joint": "pitch_coupler_joint",
+      "parent": "pitch_crank_link",
+      "child": "pitch_coupler_link",
+      "origin_in_parent_m": [
+        -0.03673893319509838,
+        -0.007600000000021145,
+        0.022343920597918787
+      ],
+      "origin_in_base_zero_m": [
+        -0.11587143695783556,
+        -0.04205877465972137,
+        0.3111422074146118
+      ],
+      "axis_left_hand": [
+        0.0,
+        -1.0,
+        2.465190328815662E-32
+      ],
+      "axis_in_urdf": [
+        0.0,
+        1.0,
+        -2.465190328815662E-32
+      ]
+    },
+    {
+      "joint": "pitch_output_joint",
+      "parent": "small_yaw_link",
+      "child": "pitch_link",
+      "origin_in_parent_m": [
+        5.551115123125783E-17,
+        -0.034999999999989706,
+        0.11434999999999992
+      ],
+      "origin_in_base_zero_m": [
+        -0.0019238271035174614,
+        -0.03445877465970022,
+        0.35234999999999
+      ],
+      "axis_left_hand": [
+        0.0,
+        -1.0,
+        2.465190328815662E-32
+      ],
+      "axis_in_urdf": [
+        0.0,
+        1.0,
+        -2.465190328815662E-32
+      ]
+    }
+  ]
+}

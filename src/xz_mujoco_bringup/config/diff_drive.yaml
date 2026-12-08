@@ -1,0 +1,19 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: [left_wheel_joint]
+    right_wheel_names: [right_wheel_joint]
+    wheels_per_side: 1
+    # Example dimensions in meters. Match these to the model.
+    wheel_separation: 0.40
+    wheel_radius: 0.08
+    position_feedback: false
+    use_stamped_vel: false
+    cmd_vel_timeout: 0.5

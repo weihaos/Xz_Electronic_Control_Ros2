@@ -1,0 +1,11 @@
+/.ros/
+/.venv/
+/.idea/
+/.cache/
+/build/
+/install/
+/log/
+/MUJOCO_LOG.TXT
+/draft_*/
+__pycache__/
+*.pyc

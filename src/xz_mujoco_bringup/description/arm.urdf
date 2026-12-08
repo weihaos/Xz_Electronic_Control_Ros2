@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot name="xz_two_link_arm">
+  <material name="base_gray"><color rgba="0.24 0.27 0.31 1"/></material>
+  <material name="link_blue"><color rgba="0.15 0.40 0.74 1"/></material>
+  <material name="link_orange"><color rgba="0.94 0.49 0.16 1"/></material>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry><cylinder radius="0.085" length="0.10"/></geometry>
+      <material name="base_gray"/>
+    </visual>
+  </link>
+  <link name="link1">
+    <visual>
+      <origin xyz="0.15 0 0"/>
+      <geometry><box size="0.30 0.045 0.035"/></geometry>
+      <material name="link_blue"/>
+    </visual>
+  </link>
+  <link name="link2">
+    <visual>
+      <origin xyz="0.11 0 0"/>
+      <geometry><box size="0.22 0.040 0.030"/></geometry>
+      <material name="link_orange"/>
+    </visual>
+  </link>
+
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.12"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.5" upper="2.5" effort="10" velocity="4"/>
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0.30 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.2" upper="2.2" effort="10" velocity="4"/>
+  </joint>
+
+  <ros2_control name="MujocoArm" type="system">
+    <hardware>
+      <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>
